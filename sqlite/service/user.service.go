@@ -32,7 +32,7 @@ type IValidateUser interface {
 
 // CreateUser CreateUser
 func (s *UserServiceImpl) CreateUser(ctx context.Context, req *api.User) (*api.User, error) {
-	if checker, ok := interface{}(s).(IValidateUser); ok {
+	if checker, ok := any(s).(IValidateUser); ok {
 		if err := checker.ValidateUser(req); err != nil {
 			return nil, err
 		}
@@ -82,7 +82,7 @@ func (s *UserServiceImpl) DeleteUser(ctx context.Context, req *api.UserId) (*emp
 
 // Updateuser UpdateUser
 func (s *UserServiceImpl) UpdateUser(ctx context.Context, req *api.UpdateUserReq) (*api.User, error) {
-	if checker, ok := interface{}(s).(IValidateUser); ok {
+	if checker, ok := any(s).(IValidateUser); ok {
 		if err := checker.ValidateUser(req.User); err != nil {
 			return nil, err
 		}

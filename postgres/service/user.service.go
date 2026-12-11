@@ -9,16 +9,17 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/goflower-io/xsql"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
-	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/goflower-io/example/postgres/api"
 	"github.com/goflower-io/example/postgres/crud"
 	"github.com/goflower-io/example/postgres/crud/user"
+
+	"github.com/goflower-io/xsql"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 // UserServiceImpl UserServiceImpl
@@ -33,7 +34,7 @@ type IValidateUser interface {
 
 // CreateUser CreateUser
 func (s *UserServiceImpl) CreateUser(ctx context.Context, req *api.User) (*api.User, error) {
-	if checker, ok := interface{}(s).(IValidateUser); ok {
+	if checker, ok := any(s).(IValidateUser); ok {
 		if err := checker.ValidateUser(req); err != nil {
 			return nil, err
 		}
@@ -84,7 +85,7 @@ func (s *UserServiceImpl) DeleteUser(ctx context.Context, req *api.UserId) (*emp
 
 // Updateuser UpdateUser
 func (s *UserServiceImpl) UpdateUser(ctx context.Context, req *api.UpdateUserReq) (*api.User, error) {
-	if checker, ok := interface{}(s).(IValidateUser); ok {
+	if checker, ok := any(s).(IValidateUser); ok {
 		if err := checker.ValidateUser(req.User); err != nil {
 			return nil, err
 		}
@@ -210,6 +211,7 @@ func (s *UserServiceImpl) ListUsers(ctx context.Context, req *api.ListUsersReq) 
 }
 
 func (s *UserServiceImpl) ListUsersMore(ctx context.Context, req *api.ListUsersMoreReq) (*api.ListUsersMoreResp, error) {
+
 	size := req.GetPageSize()
 	if size <= 0 {
 		size = 20
@@ -347,7 +349,6 @@ func (s *UserServiceImpl) ListUsersMore(ctx context.Context, req *api.ListUsersM
 	list2 := list[:len(list)-1]
 	return &api.ListUsersMoreResp{Users: convertUserList(list2), NextPageToken: token, HasMore: true}, nil
 }
-
 func convertUser(a *user.User) *api.User {
 	return &api.User{
 		Id:      a.Id,

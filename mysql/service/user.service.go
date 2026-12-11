@@ -10,7 +10,6 @@ import (
 	"strings"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
-	"time"
 
 	"github.com/goflower-io/example/mysql/api"
 	"github.com/goflower-io/example/mysql/crud"
@@ -35,7 +34,7 @@ type IValidateUser interface {
 
 // CreateUser CreateUser
 func (s *UserServiceImpl) CreateUser(ctx context.Context, req *api.User) (*api.User, error) {
-	if checker, ok := interface{}(s).(IValidateUser); ok {
+	if checker, ok := any(s).(IValidateUser); ok {
 		if err := checker.ValidateUser(req); err != nil {
 			return nil, err
 		}
@@ -46,8 +45,8 @@ func (s *UserServiceImpl) CreateUser(ctx context.Context, req *api.User) (*api.U
 		Name:  req.GetName(),
 		Age:   req.GetAge(),
 		Sex:   req.GetSex(),
-		Ctime: time.Now(),
-		Mtime: time.Now(),
+		Ctime: timestamppb.Now().AsTime(),
+		Mtime: timestamppb.Now().AsTime(),
 	}
 	var err error
 	_, err = s.Client.User.
@@ -86,7 +85,7 @@ func (s *UserServiceImpl) DeleteUser(ctx context.Context, req *api.UserId) (*emp
 
 // Updateuser UpdateUser
 func (s *UserServiceImpl) UpdateUser(ctx context.Context, req *api.UpdateUserReq) (*api.User, error) {
-	if checker, ok := interface{}(s).(IValidateUser); ok {
+	if checker, ok := any(s).(IValidateUser); ok {
 		if err := checker.ValidateUser(req.User); err != nil {
 			return nil, err
 		}

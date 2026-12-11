@@ -64,7 +64,7 @@ func (a *User) IsNil() bool {
 
 func (u *User) ScanDst(aa any, columns []string) []any {
 	if a, ok := aa.(*User); ok {
-		dst := make([]interface{}, 0, len(columns))
+		dst := make([]any, 0, len(columns))
 		for _, v := range columns {
 			switch v {
 			case Id:
@@ -89,7 +89,7 @@ func (a *User) Values() []any {
 	if a.IsNil() {
 		return []any{}
 	}
-	return []interface{}{a.Id, a.Name, a.Age, a.Ctime, a.Mtime}
+	return []any{a.Id, a.Name, a.Age, a.Ctime, a.Mtime}
 }
 func (a *User) GetAutoIncrPk() (int64, string) {
 
@@ -190,7 +190,7 @@ func (u *Updater) SetAge(arg int64) *Updater {
 	return u
 }
 
-func (u *Updater) AddAge(arg interface{}) *Updater {
+func (u *Updater) AddAge(arg any) *Updater {
 	u.Add(Age, arg)
 	return u
 }
@@ -200,7 +200,7 @@ func (u *Updater) SetCtime(arg int64) *Updater {
 	return u
 }
 
-func (u *Updater) AddCtime(arg interface{}) *Updater {
+func (u *Updater) AddCtime(arg any) *Updater {
 	u.Add(Ctime, arg)
 	return u
 }
@@ -210,7 +210,7 @@ func (u *Updater) SetMtime(arg int64) *Updater {
 	return u
 }
 
-func (u *Updater) AddMtime(arg interface{}) *Updater {
+func (u *Updater) AddMtime(arg any) *Updater {
 	u.Add(Mtime, arg)
 	return u
 }

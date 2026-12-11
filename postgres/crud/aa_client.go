@@ -63,6 +63,12 @@ func NewClientWithDB(db *xsql.DB, debug bool) *Client {
 	return c
 }
 
+// DB exposes the underlying xsql.DB, e.g. for custom SQL, read-write routing,
+// or connection pool tuning.
+func (c *Client) DB() *xsql.DB {
+	return c.db
+}
+
 func (c *Client) Begin(ctx context.Context) (*Tx, error) {
 	return c.BeginTx(ctx, nil)
 }
